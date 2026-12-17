@@ -8,9 +8,7 @@ type MoviePageProps = {
   }>;
 };
 
-export default async function MoviePage({
-  params,
-}: MoviePageProps) {
+export default async function MoviePage({ params }: MoviePageProps) {
   const { id } = await params;
 
   const movie = await getMovieDetails(id);
@@ -36,16 +34,16 @@ export default async function MoviePage({
 
   let userRating: number | null = null;
 
-if (user) {
-  const { data: ratingData } = await supabase
-    .from("ratings")
-    .select("rating")
-    .eq("user_id", user.id)
-    .eq("movie_id", movie.id)
-    .maybeSingle();
+  if (user) {
+    const { data: ratingData } = await supabase
+      .from("ratings")
+      .select("rating")
+      .eq("user_id", user.id)
+      .eq("movie_id", movie.id)
+      .maybeSingle();
 
-  userRating = ratingData?.rating ?? null;
-}
+    userRating = ratingData?.rating ?? null;
+  }
 
   return (
     <MovieDetails

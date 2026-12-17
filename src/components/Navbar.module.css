@@ -1,17 +1,17 @@
 .navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 
-    padding: 1rem 2rem;
+  padding: 1rem 2rem;
 
-    background-color: #1b1b1b;
-    color: white;
+  background-color: #1b1b1b;
+  color: white;
 }
 
 .logo {
-    font-size: 1.8rem;
-    font-weight: bold;
+  font-size: 1.8rem;
+  font-weight: bold;
 }
 
 .logoAccent {
@@ -19,18 +19,18 @@
 }
 
 .navLinks {
-    display: flex;
-    gap: 2rem;
-    align-items: center;
-    list-style: none;
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  list-style: none;
 }
 
 .navLinks a {
-    color: white;
-    text-decoration: none;
-    transition: color 0.2s ease;
+  color: white;
+  text-decoration: none;
+  transition: color 0.2s ease;
 }
 
 .navLinks a:hover {
-    color: #f5c518;
+  color: #f5c518;
 }

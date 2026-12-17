@@ -8,9 +8,7 @@ type SearchPageProps = {
   }>;
 };
 
-export default async function SearchPage({
-  searchParams,
-}: SearchPageProps) {
+export default async function SearchPage({ searchParams }: SearchPageProps) {
   const { q } = await searchParams;
 
   let movies = [];
@@ -41,21 +39,16 @@ export default async function SearchPage({
           className={styles.searchInput}
         />
 
-        <button type="submit"
-         className={styles.searchButton}
-         >
+        <button type="submit" className={styles.searchButton}>
           Search
         </button>
       </form>
 
       {!q && <p>Search for a movie above.</p>}
-      
+
       {movies.length > 0 && <MovieGrid movies={movies} />}
-      
-      {q && movies.length === 0 && (
-        <p>No movies found for "{q}".</p>
-      )}
-     
+
+      {q && movies.length === 0 && <p>No movies found for "{q}".</p>}
     </>
   );
 }

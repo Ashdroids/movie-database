@@ -23,7 +23,7 @@ export async function searchMovies(query: string) {
         Authorization: `Bearer ${process.env.TMDB_READ_ACCESS_TOKEN}`,
         accept: "application/json",
       },
-    }
+    },
   );
 
   if (!response.ok) {
@@ -33,7 +33,6 @@ export async function searchMovies(query: string) {
   return response.json();
 }
 
-
 export async function getMovieDetails(id: string) {
   const response = await fetch(
     `${BASE_URL}/movie/${id}?append_to_response=credits`,
@@ -42,7 +41,7 @@ export async function getMovieDetails(id: string) {
         Authorization: `Bearer ${process.env.TMDB_READ_ACCESS_TOKEN}`,
         accept: "application/json",
       },
-    }
+    },
   );
 
   if (!response.ok) {

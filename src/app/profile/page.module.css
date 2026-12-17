@@ -58,6 +58,6 @@
 
 @media (max-width: 500px) {
   .activityGrid {
-  grid-template-columns: 1fr;
+    grid-template-columns: 1fr;
   }
 }

@@ -24,29 +24,29 @@ export default function FavouriteButton({
 
   async function handleFavourite() {
     setIsLoading(true);
-  
+
     const {
       data: { user },
     } = await supabase.auth.getUser();
-  
+
     if (!user) {
       setIsLoading(false);
       return;
     }
-  
+
     if (isFavourite) {
       const { error } = await supabase
         .from("favourites")
         .delete()
         .eq("user_id", user.id)
         .eq("movie_id", movieId);
-  
+
       if (error) {
         console.error("Failed to remove favourite:", error);
         setIsLoading(false);
         return;
       }
-  
+
       setIsFavourite(false);
     } else {
       const { error } = await supabase.from("favourites").insert({
@@ -55,16 +55,16 @@ export default function FavouriteButton({
         title,
         poster_path: posterPath,
       });
-  
+
       if (error) {
         console.error("Failed to add favourite:", error);
         setIsLoading(false);
         return;
       }
-  
+
       setIsFavourite(true);
     }
-  
+
     setIsLoading(false);
   }
 

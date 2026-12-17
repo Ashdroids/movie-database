@@ -53,9 +53,7 @@ export default function SignupForm() {
 
       <br />
 
-      <button type="submit">
-        Create Account
-      </button>
+      <button type="submit">Create Account</button>
     </form>
   );
 }
